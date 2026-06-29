@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-i18n="pageTitle">Relax — товари для дому та краси | Масажери, гаджети, товари для кухні</title>
+<meta name="description" content="Інтернет-магазин Relax — масажери, товари для краси та здоров'я, для дому і кухні. Оплата при отриманні, доставка Новою Поштою по всій Україні.">
+<meta name="keywords" content="масажер купити, товари для дому, товари для краси, інтернет магазин Україна, дропшипінг">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://example.com/">
+
+<!-- Open Graph (для шарінгу в соцмережах/месенджерах) -->
+<meta property="og:title" content="Relax — товари для дому та краси">
+<meta property="og:description" content="Масажери, товари для краси та здоров'я, для дому і кухні. Оплата при отриманні, доставка по всій Україні.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="uk_UA">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="container header__inner">
+    <a href="#top" class="logo">Relax<span class="logo__dot">.</span></a>
+
+    <div class="search">
+      <svg class="search__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/>
+        <path d="M21 21l-4.3-4.3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <input type="text" id="searchInput" data-i18n-placeholder="searchPlaceholder" autocomplete="off">
+    </div>
+
+    <div class="lang-switch" id="langSwitch">
+      <button data-lang="ua" class="is-active">UA</button>
+      <button data-lang="ru">RU</button>
+    </div>
+
+    <button class="header__cart" id="openOrderBtn" type="button">
+      <span data-i18n="orderBtn">Заявка</span>
+      <span class="header__cart-count" id="cartCount" hidden>0</span>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- CATEGORY BAR -->
+  <nav class="catbar" aria-label="Категорії товарів">
+    <div class="container catbar__inner" id="catbarInner">
+      <!-- чипсы категорий рендерятся через JS -->
+    </div>
+  </nav>
+
+  <!-- BREADCRUMB / RESULT INFO -->
+  <div class="container statusbar" id="statusbar">
+    <span id="resultsCount"></span>
+    <button class="statusbar__clear" id="clearFilters" hidden data-i18n="clearFilters">Скинути фільтр ×</button>
+  </div>
+
+  <!-- PRODUCT GRID -->
+  <section class="catalog">
+    <div class="container">
+      <div class="grid" id="productGrid"><!-- карточки --></div>
+      <div class="empty" id="emptyState" hidden>
+        <p data-i18n="emptyState">Нічого не знайдено. Спробуйте змінити запит або вибрати іншу категорію.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGINATION -->
+  <nav class="pagination" id="pagination" aria-label="Сторінки"></nav>
+
+</main>
+
+<!-- ORDER DRAWER -->
+<div class="drawer-overlay" id="drawerOverlay"></div>
+<aside class="drawer" id="orderDrawer" aria-label="Оформлення заявки">
+  <div class="drawer__header">
+    <h2 data-i18n="drawerTitle">Оформлення заявки</h2>
+    <button class="drawer__close" id="closeDrawer" aria-label="Закрити">×</button>
+  </div>
+
+  <div class="drawer__product" id="drawerProduct"><!-- выбранный товар --></div>
+
+  <form class="order__form" id="orderForm">
+    <div class="field">
+      <label for="name" data-i18n="fieldName">Ім'я</label>
+      <input type="text" id="name" name="name" data-i18n-placeholder="fieldNamePh" required>
+    </div>
+    <div class="field">
+      <label for="phone" data-i18n="fieldPhone">Телефон</label>
+      <input type="tel" id="phone" name="phone" placeholder="+380 ХХ ХХХ ХХ ХХ" required>
+    </div>
+    <div class="field">
+      <label for="city" data-i18n="fieldCity">Місто / відділення Нової Пошти</label>
+      <input type="text" id="city" name="city" data-i18n-placeholder="fieldCityPh">
+    </div>
+    <button type="submit" class="btn btn--primary btn--block" id="submitBtn" data-i18n="submitBtn">Відправити заявку</button>
+    <p class="order__note" id="formStatus" data-i18n="formNote">Натискаючи «Відправити», ви погоджуєтесь на обробку контактів для зв'язку щодо заявки.</p>
+  </form>
+</aside>
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <span class="logo logo--footer">Relax<span class="logo__dot">.</span></span>
+    <p data-i18n="footerText">© 2026 Relax. Товари для дому та краси. Україна.</p>
+    <a href="https://t.me/" target="_blank" rel="noopener" class="footer__tg">Telegram</a>
+  </div>
+</footer>
+
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
